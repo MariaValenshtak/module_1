@@ -1,4 +1,7 @@
-# Функція визначає відсоток надбавки за стаж
+from deep_translator import GoogleTranslator
+
+
+# функція визначає відсоток надбавки за стаж
 def get_bonus_percent(experience):
     if 2 <= experience < 5:
         return 2
@@ -10,34 +13,17 @@ def get_bonus_percent(experience):
         return 0
 
 
-def tr(lang, key):
+def translate_text(text, lang):
+    try:
+    
+        if lang == "uk":
+            return text
 
-    translations = {
-        "uk": {
-            "language": "Мова",
-            "ukrainian": "Українська",
-            "english": "Англійська",
-            "salary": "Зарплата",
-            "experience": "Стаж",
-            "years": "роки",
-            "bonus_percent": "Надбавка (%)",
-            "bonus_amount": "Надбавка (грн)",
-            "total": "Всього"
-        },
-        "en": {
-            "language": "Language",
-            "ukrainian": "Ukrainian",
-            "english": "English",
-            "salary": "Salary",
-            "experience": "Experience",
-            "years": "years",
-            "bonus_percent": "Bonus (%)",
-            "bonus_amount": "Bonus (UAH)",
-            "total": "Total"
-        }
-    }
+        if lang == "en":
+            return GoogleTranslator(source="uk", target="en").translate(text)
 
-    if lang not in translations:
-        lang = "uk"
+        return text
 
-    return translations[lang].get(key, key)
+    except:
+     
+        return text
